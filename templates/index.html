@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<h1 class="text-center mb-4">Movie Explorer 🎬</h1>
+
+<form method="POST" class="d-flex justify-content-center mb-4">
+    <input type="text" name="query" class="form-control w-50 me-2" placeholder="Search movies..." value="{{ query }}" required>
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<div class="row">
+    {% for movie in movies %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <a href="{{ url_for('movie_detail', movie_id=movie.id) }}">
+                {% if movie.poster_path %}
+                <img src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}" class="card-img-top" alt="{{ movie.title }}">
+                {% endif %}
+            </a>
+            <div class="card-body">
+                <h5 class="card-title">{{ movie.title }}</h5>
+                <p class="card-text">{{ movie.overview[:100] }}...</p>
+            </div>
+            <div class="card-footer text-muted">
+                Rating: {{ movie.vote_average }} | Release: {{ movie.release_date }}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

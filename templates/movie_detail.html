@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="mb-4">
+    <h1>{{ movie.title }}</h1>
+    <p>{{ movie.overview }}</p>
+    <p class="text-muted">Rating: {{ movie.vote_average }} | Release: {{ movie.release_date }}</p>
+</div>
+
+{% if trailers %}
+<h3>Trailers</h3>
+<div class="row mb-4">
+    {% for trailer in trailers %}
+    <div class="col-md-6 mb-3">
+        <div class="ratio ratio-16x9">
+            <iframe src="https://www.youtube.com/embed/{{ trailer.key }}" title="{{ movie.title }} trailer" allowfullscreen></iframe>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if recommendations %}
+<h3>Recommendations</h3>
+<div class="row">
+    {% for rec in recommendations %}
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 shadow-sm">
+            <a href="{{ url_for('movie_detail', movie_id=rec.id) }}">
+                {% if rec.poster_path %}
+                <img src="https://image.tmdb.org/t/p/w500{{ rec.poster_path }}" class="card-img-top" alt="{{ rec.title }}">
+                {% endif %}
+            </a>
+            <div class="card-body">
+                <h5 class="card-title">{{ rec.title }}</h5>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
